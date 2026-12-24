@@ -356,6 +356,31 @@ body.lb-lock{overflow:hidden}
 .lib-list a{font-weight:700;text-decoration:none}
 .lib-badge{font-size:12px;font-weight:800;letter-spacing:.04em;border:1px solid var(--rose-deep);color:var(--rose-deep);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .lib-note{color:var(--ink-soft);font-size:15.5px;margin:8px 0 0}
+
+/* ---------- Coming Soon Festa (seasonal preview room, added 2026-12-24) ---------- */
+#festa{scroll-margin-top:140px}
+@media (min-width:760px){ #festa{scroll-margin-top:180px} }
+/* small screens: the room rail scrolls sideways in one line instead of wrapping into a tall sticky stack */
+@media (max-width:759px){
+  .rooms{flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch}
+  .rooms .room-btn{scroll-snap-align:start}
+}
+.room-btn.festa-btn{background:var(--paper); color:var(--rose-deep); border-color:var(--rose); box-shadow:0 1px 0 rgba(62,43,30,.14), inset 0 0 0 1px rgba(192,90,114,.12)}
+.room-btn.festa-btn .num{color:var(--gold-deep); opacity:1}
+.festa-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px; margin:6px 0 0; max-width:640px}
+@media (min-width:760px){ .festa-grid{gap:30px 28px} }
+.festa-card{min-width:0; display:flex; flex-direction:column}
+.festa-card .frame{width:100%; transition:transform .14s ease}
+.festa-card .mat{padding:4px; background:#1c1410; box-shadow:inset 0 0 0 1px rgba(74,51,35,.22)}
+.festa-card video{display:block; width:100%; height:auto; aspect-ratio:9 / 16; background:#140e0a; border-radius:1px; object-fit:cover}
+.festa-card .label{margin-top:11px}
+.festa-card .label .t{font-size:15.5px}
+.festa-card .label .m{font-size:12.5px}
+@media (min-width:760px){ .festa-card .label .t{font-size:17px} .festa-card .label .m{font-size:13.5px} }
+.festa-soon{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0}
+.soon-chip{display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 14px; border:1px dashed var(--rose); border-radius:999px; background:var(--paper); color:var(--rose-deep); font-size:13.5px; font-weight:700; letter-spacing:.01em}
+.soon-chip .sp{font-size:12px; color:var(--gold-deep)}
+.festa-note{margin:16px 0 0; font-size:15px; color:var(--ink-soft); max-width:60ch}
 </style>
 <!-- Home-screen (PWA) icons: AA · Graceful -->
 <link rel="manifest" href="manifest.json">
@@ -403,6 +428,7 @@ body.lb-lock{overflow:hidden}
     <nav class="hero-links" aria-label="Gallery shortcuts">
       <a class="pill solid" href="#rooms" data-i18n="enter"></a>
       <a class="pill" href="#library" data-i18n="libraryLink"></a>
+      <a class="pill" href="#festa" data-i18n="festaLink"></a>
       <a class="pill" href="#tour" data-i18n="tourLink"></a>
       <a class="pill" href="#patron" data-i18n="patronLink"></a>
     </nav>
@@ -488,6 +514,47 @@ body.lb-lock{overflow:hidden}
       </div>
       <ul class="gb-list" id="gbList"></ul>
     </div>
+  </section>
+
+  <section class="sec wrap" id="festa" aria-labelledby="festaTitle">
+    <header class="sec-head">
+      <h2 id="festaTitle"><span aria-hidden="true">✨</span> <span data-i18n="festaSec"></span></h2>
+      <p class="sec-sub" data-i18n="festaSub"></p>
+      <p class="sec-lead" data-i18n="festaLead"></p>
+    </header>
+    <div class="festa-grid">
+      <article class="festa-card">
+        <div class="frame frame-sm wood">
+          <div class="mat">
+            <video controls playsinline preload="metadata" poster="media/poster-hanbok.jpg" width="720" height="1280" data-i18n-aria="festaHanbokAria">
+              <source src="media/mimi-hanbok-newyear-dance-11s.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="label">
+          <h3 class="t" data-i18n="festaHanbokTitle"></h3>
+          <p class="m" data-i18n="festaHanbokCap"></p>
+        </div>
+      </article>
+      <article class="festa-card">
+        <div class="frame frame-sm wood">
+          <div class="mat">
+            <video controls playsinline preload="metadata" poster="media/poster-nye.jpg" width="720" height="1280" data-i18n-aria="festaNyeAria">
+              <source src="media/mimi-nye-planner-dance-12s.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="label">
+          <h3 class="t" data-i18n="festaNyeTitle"></h3>
+          <p class="m" data-i18n="festaNyeCap"></p>
+        </div>
+      </article>
+    </div>
+    <div class="festa-soon">
+      <span class="soon-chip"><span class="sp" aria-hidden="true">✦</span><span data-i18n="festaChip1"></span></span>
+      <span class="soon-chip"><span class="sp" aria-hidden="true">✦</span><span data-i18n="festaChip2"></span></span>
+    </div>
+    <p class="festa-note" data-i18n="festaNote"></p>
   </section>
 
   <footer>
@@ -580,7 +647,15 @@ const UI = {
     alchRole: '역할', alchRoleV: 'AI — 초안·질감·표정 변주의 후보 생성 / 사람 — 콘셉트·캐릭터·선택·수정·완성',
     alchHuman: '지구별여행을 위해 선택한 디자인 프로젝트 디렉팅', alchHumanV: 'JiSan(이광남)이 구도·표정·색감을 고르고 최종 마무리.',
     alchRights: '권리', alchRightsV: '© JiSan (이광남) & AA — 개인 감상·출처 표기 공유 환영, 상업 이용·굿즈 제작은 문의',
-    lbPrev: '← 이전 작품', lbNext: '다음 작품 →', lbClose: '닫기', lbCreditLabel: '출처 표기 · Credit (길게 눌러 복사)', lbLike: '마음 보내기'
+    lbPrev: '← 이전 작품', lbNext: '다음 작품 →', lbClose: '닫기', lbCreditLabel: '출처 표기 · Credit (길게 눌러 복사)', lbLike: '마음 보내기',
+    festaLink: '✨ 커밍순 페스타', festaSec: '커밍순 페스타', festaSub: 'Coming Soon Festa · 2027 새해 미리보기',
+    festaLead: '2027 새해 스티커와 더 많은 축제 미리보기가 곧 찾아옵니다. 두 편의 짧은 3D 영상으로 먼저 인사드려요.',
+    festaHanbokTitle: '2027 한국 한복 새해 3D', festaHanbokCap: '골든키 미미 & 아기 까치 · 커밍순 (11초)',
+    festaHanbokAria: '2027 한국 한복 새해 3D 미리보기 영상 — 골든키 미미와 아기 까치, 11초',
+    festaNyeTitle: '미국 새해 전야(NYE) 파티 3D', festaNyeCap: '미미 3D 축하 미리보기 · 커밍순 (12초)',
+    festaNyeAria: '미국 새해 전야(NYE) 파티 3D 미리보기 영상 — 미미, 12초',
+    festaChip1: '한국 한복 스티커 · 곧', festaChip2: '글로벌 & 일본 새해 스티커 · 곧',
+    festaNote: '아직 판매 중이 아닙니다. 준비가 끝나면 이 방에 조용히 걸립니다.'
   },
   en: {
     docent: 'Meow^^~ Welcome to our little gallery, where anyone can rest for a while. — Golden Key MiMi, the first work that opened this gallery.',
@@ -620,7 +695,15 @@ const UI = {
     alchRole: 'Role', alchRoleV: 'AI — drafts and variations of texture and expression / Human — concept, character, selection, edits, completion',
     alchHuman: 'Design project directing chosen for this Earth journey', alchHumanV: 'JiSan selects composition, expression and color, and finishes it.',
     alchRights: 'Rights', alchRightsV: '© JiSan (이광남) & AA — personal viewing and sharing with credit welcome; commercial use or merchandise by inquiry',
-    lbPrev: '← Previous', lbNext: 'Next →', lbClose: 'Close', lbCreditLabel: 'Credit line (press and hold to copy)', lbLike: 'Send a heart'
+    lbPrev: '← Previous', lbNext: 'Next →', lbClose: 'Close', lbCreditLabel: 'Credit line (press and hold to copy)', lbLike: 'Send a heart',
+    festaLink: '✨ Coming Soon Festa', festaSec: 'Coming Soon Festa', festaSub: '커밍순 페스타 · 2027 New Year Preview',
+    festaLead: '2027 New Year stickers & more festive previews are arriving soon. Two short 3D previews say hello first.',
+    festaHanbokTitle: '2027 Korean Hanbok New Year', festaHanbokCap: 'Golden Key MiMi & Baby Magpie · Coming Soon (11s)',
+    festaHanbokAria: 'Preview video: 2027 Korean Hanbok New Year — Golden Key MiMi & Baby Magpie, 11 seconds',
+    festaNyeTitle: 'USA New Year\'s Eve Party', festaNyeCap: 'MiMi 3D Celebration Preview · Coming Soon (12s)',
+    festaNyeAria: 'Preview video: USA New Year\'s Eve Party — MiMi 3D Celebration Preview, 12 seconds',
+    festaChip1: 'Korean Hanbok Stickers · Soon', festaChip2: 'Global & Japan New Year Stickers · Soon',
+    festaNote: 'Nothing is on sale yet — when each is ready, it will simply hang here.'
   }
 };
 
@@ -1043,6 +1126,7 @@ function applyStatic() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   document.getElementById('lbClose').setAttribute('aria-label', t('lbClose'));
   document.getElementById('roomTabs').setAttribute('aria-label', t('roomsAria'));
   document.querySelectorAll('.lang button').forEach(b => {
@@ -1080,6 +1164,13 @@ function renderRooms() {
   sl.textContent = lang === 'ko' ? '♥ 승일희망요양병원' : '♥ Seungil Hope Hospital';
   s.appendChild(sl);
   tabs.appendChild(s);
+  /* seasonal preview tab — jumps down to the Coming Soon Festa section */
+  const f = document.createElement('a');
+  f.className = 'room-btn festa-btn'; f.href = '#festa';
+  const fn = document.createElement('span'); fn.className = 'num'; fn.textContent = '✦'; f.appendChild(fn);
+  const fl = document.createElement('span'); fl.textContent = lang === 'ko' ? '커밍순 페스타' : 'Coming Soon Festa';
+  f.appendChild(fl);
+  tabs.appendChild(f);
 }
 
 /* ---------- gallery wall ---------- */
