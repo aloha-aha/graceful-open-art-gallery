@@ -381,6 +381,7 @@ body.lb-lock{overflow:hidden}
 .soon-chip{display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 14px; border:1px dashed var(--rose); border-radius:999px; background:var(--paper); color:var(--rose-deep); font-size:13.5px; font-weight:700; letter-spacing:.01em}
 .soon-chip .sp{font-size:12px; color:var(--gold-deep)}
 .festa-note{margin:16px 0 0; font-size:15px; color:var(--ink-soft); max-width:60ch}
+#festa .sec-lead, #festa .festa-note, #festa .soon-chip{word-break:keep-all; overflow-wrap:break-word}
 </style>
 <!-- Home-screen (PWA) icons: AA · Graceful -->
 <link rel="manifest" href="manifest.json">
@@ -519,7 +520,6 @@ body.lb-lock{overflow:hidden}
   <section class="sec wrap" id="festa" aria-labelledby="festaTitle">
     <header class="sec-head">
       <h2 id="festaTitle"><span aria-hidden="true">✨</span> <span data-i18n="festaSec"></span></h2>
-      <p class="sec-sub" data-i18n="festaSub"></p>
       <p class="sec-lead" data-i18n="festaLead"></p>
     </header>
     <div class="festa-grid">
@@ -533,7 +533,6 @@ body.lb-lock{overflow:hidden}
         </div>
         <div class="label">
           <h3 class="t" data-i18n="festaHanbokTitle"></h3>
-          <p class="m" data-i18n="festaHanbokCap"></p>
         </div>
       </article>
       <article class="festa-card">
@@ -546,7 +545,6 @@ body.lb-lock{overflow:hidden}
         </div>
         <div class="label">
           <h3 class="t" data-i18n="festaNyeTitle"></h3>
-          <p class="m" data-i18n="festaNyeCap"></p>
         </div>
       </article>
     </div>
@@ -648,12 +646,9 @@ const UI = {
     alchHuman: '지구별여행을 위해 선택한 디자인 프로젝트 디렉팅', alchHumanV: 'JiSan(이광남)이 구도·표정·색감을 고르고 최종 마무리.',
     alchRights: '권리', alchRightsV: '© JiSan (이광남) & AA — 개인 감상·출처 표기 공유 환영, 상업 이용·굿즈 제작은 문의',
     lbPrev: '← 이전 작품', lbNext: '다음 작품 →', lbClose: '닫기', lbCreditLabel: '출처 표기 · Credit (길게 눌러 복사)', lbLike: '마음 보내기',
-    festaLink: '✨ 커밍순 페스타', festaSec: '커밍순 페스타', festaSub: 'Coming Soon Festa · 2027 새해 미리보기',
-    festaLead: '2027 새해 스티커와 더 많은 축제 미리보기가 곧 찾아옵니다. 두 편의 짧은 3D 영상으로 먼저 인사드려요.',
-    festaHanbokTitle: '2027 한국 한복 새해 3D', festaHanbokCap: '골든키 미미 & 아기 까치 · 커밍순 (11초)',
-    festaHanbokAria: '2027 한국 한복 새해 3D 미리보기 영상 — 골든키 미미와 아기 까치, 11초',
-    festaNyeTitle: '미국 새해 전야(NYE) 파티 3D', festaNyeCap: '미미 3D 축하 미리보기 · 커밍순 (12초)',
-    festaNyeAria: '미국 새해 전야(NYE) 파티 3D 미리보기 영상 — 미미, 12초',
+    festaLink: '✨ 커밍순 페스타', festaSec: '커밍순 페스타',     festaLead: '오피셜 릴리스전 All Artist Festa! Yes, It\'s on U.',
+    festaHanbokTitle: 'Happy Ur New everyday Festa 3D',     festaHanbokAria: 'Happy Ur New everyday Festa 3D 미리보기 영상 — 골든키 미미와 아기 까치, 11초',
+    festaNyeTitle: 'Happy Ur New everyday Festa 3D',     festaNyeAria: 'Happy Ur New everyday Festa 3D 미리보기 영상 — 미미, 12초',
     festaChip1: '한국 한복 스티커 · 곧', festaChip2: '글로벌 & 일본 새해 스티커 · 곧',
     festaNote: '아직 판매 중이 아닙니다. 준비가 끝나면 이 방에 조용히 걸립니다.'
   },
@@ -696,12 +691,9 @@ const UI = {
     alchHuman: 'Design project directing chosen for this Earth journey', alchHumanV: 'JiSan selects composition, expression and color, and finishes it.',
     alchRights: 'Rights', alchRightsV: '© JiSan (이광남) & AA — personal viewing and sharing with credit welcome; commercial use or merchandise by inquiry',
     lbPrev: '← Previous', lbNext: 'Next →', lbClose: 'Close', lbCreditLabel: 'Credit line (press and hold to copy)', lbLike: 'Send a heart',
-    festaLink: '✨ Coming Soon Festa', festaSec: 'Coming Soon Festa', festaSub: '커밍순 페스타 · 2027 New Year Preview',
-    festaLead: '2027 New Year stickers & more festive previews are arriving soon. Two short 3D previews say hello first.',
-    festaHanbokTitle: '2027 Korean Hanbok New Year', festaHanbokCap: 'Golden Key MiMi & Baby Magpie · Coming Soon (11s)',
-    festaHanbokAria: 'Preview video: 2027 Korean Hanbok New Year — Golden Key MiMi & Baby Magpie, 11 seconds',
-    festaNyeTitle: 'USA New Year\'s Eve Party', festaNyeCap: 'MiMi 3D Celebration Preview · Coming Soon (12s)',
-    festaNyeAria: 'Preview video: USA New Year\'s Eve Party — MiMi 3D Celebration Preview, 12 seconds',
+    festaLink: '✨ Coming Soon Festa', festaSec: 'Coming Soon Festa',     festaLead: 'Before the official release, All Artist Festa! Yes, It\'s on U.',
+    festaHanbokTitle: 'Happy Ur New everyday Festa 3D',     festaHanbokAria: 'Preview video: Happy Ur New everyday Festa 3D — Golden Key MiMi & Baby Magpie, 11 seconds',
+    festaNyeTitle: 'Happy Ur New everyday Festa 3D',     festaNyeAria: 'Preview video: Happy Ur New everyday Festa 3D — MiMi 3D Celebration Preview, 12 seconds',
     festaChip1: 'Korean Hanbok Stickers · Soon', festaChip2: 'Global & Japan New Year Stickers · Soon',
     festaNote: 'Nothing is on sale yet — when each is ready, it will simply hang here.'
   }
