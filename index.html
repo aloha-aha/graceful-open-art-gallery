@@ -441,6 +441,104 @@ html[lang="ja"] .docent-say, html[lang="ja"] .zero-head, html[lang="ja"] .sec-le
 html[lang="th"] .lib-badge{white-space:normal; border-radius:14px; line-height:1.5; text-align:left}
 html[lang="ja"] .lib-badge, html[lang="es"] .lib-badge{white-space:normal; border-radius:14px; line-height:1.5; text-align:left}
 </style>
+
+<style id="aaog-frame-2c-birch-gold-rich">
+/* ── AAOG frame · 안 2c — Birch Slim + 진한 앤티크 골드 필렛 (rich) ──
+   안 2(버치 슬림)의 밝은 원목 결·라운드 9px·그림자·매트(#FFFDF9)는 그대로 두고,
+   ① 안쪽 금빛 필렛을 1px → 2px로 (원목 3px + 금빛 필렛 2px = padding 5px)
+   ② 금빛을 브러시드 브래스 / 앤티크 샴페인 골드 그라데이션
+      (#F6DF96 → #E1BF63 → #C6993A → #A87B24 → #D5B159)으로 한 단계 깊고 또렷하게. */
+.art:not(.is-panel) > .frame, .festa-card > .frame, .frame-hero {
+  padding: 5px;
+  border-radius: 9px;
+  background:
+    radial-gradient(42% 62% at 2% 0%, rgba(248, 231, 176, .34) 0%, rgba(248, 231, 176, 0) 70%),
+    radial-gradient(120% 130% at 12% 0%, rgba(255, 252, 242, .58) 0%, rgba(255, 252, 242, 0) 52%),
+    repeating-linear-gradient(90deg,
+      rgba(255, 251, 238, .22) 0 1px,
+      rgba(255, 251, 238, 0) 1px 4px,
+      rgba(150, 112, 74, .09) 4px 5px,
+      rgba(150, 112, 74, 0) 5px 9px),
+    linear-gradient(135deg, #EFDFC0 0%, #E7D2AC 26%, #DBC39E 50%, #CDB28C 72%, #B99A72 100%);
+  box-shadow:
+    0 1px 2px rgba(70, 46, 24, .20),
+    0 7px 12px -7px rgba(86, 58, 30, .30),
+    0 16px 24px -16px rgba(86, 58, 30, .30),
+    inset 0 1px 0 rgba(252, 242, 212, .90),
+    inset 0 0 0 1px rgba(166, 132, 94, .80),
+    inset 0 -1px 2px rgba(140, 105, 65, .26);
+}
+/* 안쪽 금빛 필렛 — 원목 3px 바로 안쪽, 매트에 딱 붙는 2px 앤티크 골드 링 */
+.art:not(.is-panel) > .frame::before, .festa-card > .frame::before, .frame-hero::before {
+  inset: 3px;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px;
+  background:
+    linear-gradient(158deg, rgba(255, 250, 228, .16) 0%, rgba(255, 250, 228, 0) 30%),
+    linear-gradient(135deg, #F6DF96 0%, #E1BF63 10%, #C6993A 26%, #A87B24 56%, #D5B159 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 .7px rgba(90, 56, 10, .60));
+  z-index: 2;
+}
+/* 바깥 모서리 — 안 2의 밝은 크림 엣지 유지 */
+.art:not(.is-panel) > .frame::after, .festa-card > .frame::after, .frame-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(252, 243, 214, .58);
+  border-radius: 9px;
+  pointer-events: none;
+  z-index: 2;
+}
+.art:not(.is-panel) > .frame .mat, .frame-hero .mat {
+  border-radius: 4px;
+}
+.art:not(.is-panel) > .frame .mat img, .frame-hero .mat img {
+  border-radius: 3px;
+}
+</style>
+
+<style id="aaog-live-badges-2026-12-28-v2">
+/* ===== AAOG Live badge v2 (2026-12-28) =====
+   Keeps the v1 structure (title link without ↗ + faint underline; clickable Live · ASIN ↗ pill
+   on the same line as the last title word; #soonList untouched).
+   v2 style only: quiet, flat outline pill — transparent ground, 1px thin rose line, no 3D shadow,
+   light rose / cream lettering, champagne-gold tint on hover / focus only,
+   and a wider breath between "Kindle" and the pill (4px wrapper margin + the existing nbsp = ~8.4px). */
+#liveList li{display:block}
+#liveList .lib-badge-wrap{white-space:nowrap; margin-left:4px}
+#liveList li a.lib-live-link{text-decoration:underline; text-decoration-color:var(--line-strong); text-decoration-thickness:1px; text-underline-offset:4px; text-decoration-skip-ink:auto}
+#liveList li a.lib-live-link:hover, #liveList li a.lib-live-link:focus-visible{color:var(--rose-deep); text-decoration-color:currentColor}
+#liveList li a.lib-live-link:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:3px}
+#liveList a.lib-badge{display:inline-block; vertical-align:middle; margin:0; padding:3px 7px 3px 8px; font-size:11px; font-weight:800; letter-spacing:0; line-height:1.3; white-space:nowrap; text-decoration:none; border-radius:999px;
+  background:transparent; border:1px solid rgba(142,59,82,.55); color:var(--rose-deep); box-shadow:none;
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease}
+#liveList a.lib-badge::after{content:"↗"; display:inline-block; margin-left:3px; font-size:9.5px; line-height:1; transform:translateY(-.5px); transition:transform .12s ease}
+#liveList a.lib-badge:hover, #liveList a.lib-badge:focus-visible{background:rgba(200,155,60,.12); border-color:var(--gold); color:var(--gold-deep); text-decoration:none}
+#liveList a.lib-badge:hover::after, #liveList a.lib-badge:focus-visible::after{transform:translate(1px,-2px)}
+#liveList a.lib-badge:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+#liveList a.lib-badge:active{background:rgba(200,155,60,.20); border-color:var(--gold-deep)}
+@media (prefers-color-scheme: dark){
+  #liveList a.lib-badge{background:transparent; border-color:rgba(232,163,181,.55); color:#F4C7D1; box-shadow:none}
+  #liveList a.lib-badge:hover, #liveList a.lib-badge:focus-visible{background:rgba(217,178,94,.14); border-color:var(--gold); color:var(--gold-deep)}
+  #liveList a.lib-badge:active{background:rgba(217,178,94,.22); border-color:var(--gold-deep)}
+}
+html[lang="ja"] #liveList a.lib-badge, html[lang="es"] #liveList a.lib-badge, html[lang="th"] #liveList a.lib-badge{white-space:normal; border-radius:14px; line-height:1.4; text-align:left}
+@media (max-width:411px){
+  #liveList li a.lib-live-link{font-size:15px}
+  #liveList a.lib-badge{font-size:10.5px; padding:2px 7px 2px 8px}
+  #liveList a.lib-badge::after{font-size:9px; margin-left:2.5px}
+}
+@media (max-width:374px){
+  #liveList li a.lib-live-link{font-size:14px}
+  #liveList a.lib-badge{font-size:10px; padding:2px 6px 2px 7px}
+  #liveList a.lib-badge::after{font-size:8.5px; margin-left:2px}
+}
+</style>
 </head>
 <body>
 
@@ -1295,12 +1393,13 @@ function renderGallery() {
 
 const LIBRARY = {
   live: [
-    {ko:'《Graceful Days with MiMi》 English — Kindle',en:'Graceful Days with MiMi (English) — Kindle',badge:'Live · B0HTS92DH2',url:'https://www.amazon.com/dp/B0HTS92DH2'},
-    {ko:'《Gentle AI Collections with MiMi》 Book 1 — Kindle',en:'Gentle AI Collections with MiMi, Book 1 — Kindle',badge:'Live · B0HW5Y278G',url:'https://www.amazon.com/dp/B0HW5Y278G'},
-    {ko:'《Graceful Days with MiMi》 Español — Kindle',en:'Graceful Days with MiMi (Spanish) — Kindle',badge:'Live · B0HVMXBBWL',url:'https://www.amazon.com/dp/B0HVMXBBWL'},
-    {ko:'《Graceful Days with MiMi》 日本語 — Kindle',en:'Graceful Days with MiMi (Japanese) — Kindle',badge:'Live · B0HTX5MK57',url:'https://www.amazon.com/dp/B0HTX5MK57'},
-    {ko:'크몽 《모두의 AI 비서》 1권',en:'Kmong — Everyone’s AI Assistant, Vol. 1',badge:'Live · #911675',url:'https://kmong.com/gig/911675'},
-    {ko:'Payhip — Aloha MiMi 샵',en:'Payhip — Aloha MiMi shop',badge:'Live',url:'https://payhip.com/AlohaMiMi'},
+    /* fixed = original-language title, the same in all 5 languages (translate="no" on the link). */
+    {fixed:'《Graceful Days with MiMi》 — Kindle',badge:'Live · B0HTS92DH2',url:'https://www.amazon.com/dp/B0HTS92DH2'},
+    {fixed:'Payhip Gallery #',badge:'Live',url:'https://payhip.com/AlohaMiMi'},
+    {fixed:'《Días de Gracia con MiMi》 — Kindle',badge:'Live · B0HVMXBBWL',url:'https://www.amazon.com/dp/B0HVMXBBWL'},
+    {fixed:'《ミミと過ごす 優雅な毎日 第1話》 — Kindle',badge:'Live · B0HTX5MK57',url:'https://www.amazon.com/dp/B0HTX5MK57'},
+    {fixed:'《Gentle AI Collections with MiMi》 Book 1 — Kindle',badge:'Live · B0HW5Y278G',url:'https://www.amazon.com/dp/B0HW5Y278G'},
+    {fixed:'크몽 《모두의 AI 비서》 1권',badge:'Live · #911675',url:'https://kmong.com/gig/911675'},
     {ko:'LINE — 미미 스티커 (16종)',en:'LINE — MiMi Stickers (16)',badge:'Live · 38523547',url:'https://store.line.me/stickershop/product/38523547/en',url_i18n:{ko:'https://store.line.me/stickershop/product/38523547/ko',ja:'https://store.line.me/stickershop/product/38523547/ja'}}
   ],
   soon: [
@@ -1314,7 +1413,7 @@ const LIBRARY = {
 /* i18n 5-language overlay for the library room */
 L5.forEach(l => {
   LIBRARY.live.forEach((it, i) => {
-    if (T5[l].library.live[i]) it[l] = T5[l].library.live[i];
+    if (it.fixed === undefined && T5[l].library.live[i]) it[l] = T5[l].library.live[i];
   });
   LIBRARY.soon.forEach((it, i) => { if (T5[l].library.soon[i]) it[l] = T5[l].library.soon[i]; });
 });
@@ -1323,10 +1422,19 @@ function renderLibrary(){
     const ul=document.getElementById(id); if(!ul) return; ul.replaceChildren();
     items.forEach(it=>{
       const li=document.createElement('li');
-      const label=(it[lang]!==undefined)?it[lang]:(lang==='ko'?it.ko:it.en);
-      if(it.url){const a=document.createElement('a');a.href=(it.url_i18n&&it.url_i18n[lang])||it.url;a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';li.appendChild(a);}
+      const label=(it.fixed!==undefined)?it.fixed:((it[lang]!==undefined)?it[lang]:(lang==='ko'?it.ko:it.en));
+      const href=(it.url_i18n&&it.url_i18n[lang])||it.url;
+      if(it.url){const a=document.createElement('a');a.className='lib-live-link';a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;if(id==='liveList'){a.setAttribute('translate','no');a.classList.add('notranslate');}li.appendChild(a);}
       else{const sp=document.createElement('span');sp.textContent=label;li.appendChild(sp);}
-      if(id==='liveList'){const b=document.createElement('span');b.className='lib-badge';b.textContent=(it.badge_i18n&&it.badge_i18n[lang])?it.badge_i18n[lang]:it.badge;li.appendChild(b);}
+      if(id==='liveList'){
+        const badgeText=(it.badge_i18n&&it.badge_i18n[lang])?it.badge_i18n[lang]:it.badge;
+        if(it.url){
+          const w=document.createElement('span');w.className='lib-badge-wrap';w.appendChild(document.createTextNode('\u00A0'));
+          const b=document.createElement('a');b.className='lib-badge';b.href=href;b.target='_blank';b.rel='noopener';b.textContent=badgeText;b.setAttribute('aria-label',badgeText+' — '+label);w.appendChild(b);li.appendChild(w);
+        }else{
+          const b=document.createElement('span');b.className='lib-badge';b.textContent=badgeText;li.appendChild(b);
+        }
+      }
       ul.appendChild(li);
     });
   });
