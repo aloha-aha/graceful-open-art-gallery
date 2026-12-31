@@ -536,6 +536,55 @@ html[lang="ja"] #liveList a.lib-badge, html[lang="es"] #liveList a.lib-badge, ht
   #liveList a.lib-badge::after{font-size:8.5px; margin-left:2px}
 }
 </style>
+
+<style id="aaog-docent-ko-2026-12-31">
+/* ===== AAOG 60-second docent bar (KO) — 2026-12-31 =====
+   One quiet rose-and-cream line under the Golden Key MiMi plaque.
+   Tracks live in DOCENT_TRACKS (bottom script). Add en / ja / es / th there and
+   the language buttons appear by themselves; with one track the bar reads
+   "🎧 60초 도슨트 · KO" and no buttons show. */
+.docent-bar{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 12px;
+  width:min(100%, 480px); margin:16px auto 0; padding:7px 14px 7px 16px;
+  background:var(--paper); border:1px solid rgba(192,90,114,.55); border-radius:999px;
+  box-shadow:0 10px 22px -18px rgba(142,59,82,.55), inset 0 0 0 1px rgba(255,253,249,.6);
+}
+.docent-bar[hidden]{display:none}
+.docent-label{
+  display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; margin:0;
+  font-family:"Hahmlet",Georgia,serif; font-weight:700; font-size:14.5px; line-height:1.3;
+  letter-spacing:.01em; color:var(--rose-deep); white-space:nowrap; word-break:keep-all;
+}
+.docent-label .docent-ico{font-size:15px; line-height:1}
+.docent-label .docent-sep{color:var(--gold-deep); font-weight:700}
+.docent-label .docent-code{font-family:"Bodoni Moda",Georgia,serif; font-weight:700; letter-spacing:.08em; font-size:13px}
+.docent-bar audio{
+  flex:1 1 230px; min-width:0; width:100%; max-width:296px; height:36px; display:block;
+  color-scheme:light dark; border-radius:999px;
+}
+.docent-langs{display:inline-flex; gap:4px; flex:0 0 auto}
+.docent-langs[hidden]{display:none}
+.docent-lang{
+  min-height:30px; min-width:38px; padding:0 9px; border:1px solid var(--rose); border-radius:999px;
+  background:transparent; color:var(--rose-deep); cursor:pointer;
+  font-family:"Bodoni Moda",Georgia,serif; font-weight:700; font-size:12px; letter-spacing:.06em;
+}
+.docent-lang[aria-pressed="true"]{background:var(--active-bg); color:var(--active-ink); border-color:var(--active-bg)}
+.docent-lang:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.docent-bar.multi .docent-sep, .docent-bar.multi .docent-code{display:none}
+@media (max-width:640px){
+  .docent-bar{width:100%; max-width:420px; border-radius:16px; padding:9px 14px 11px; gap:6px}
+  .docent-bar audio{flex-basis:100%; max-width:none; height:38px}
+}
+@media (max-width:360px){
+  .docent-label{font-size:13.5px}
+  .docent-langs{gap:3px}
+  .docent-lang{min-width:34px; padding:0 7px}
+}
+@media (prefers-color-scheme: dark){
+  .docent-bar{border-color:rgba(232,163,181,.5); box-shadow:0 10px 22px -18px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04)}
+}
+</style>
 </head>
 <body>
 
@@ -578,6 +627,13 @@ html[lang="ja"] #liveList a.lib-badge, html[lang="es"] #liveList a.lib-badge, ht
         <p class="plaque-meta">JiSan (이광남) · 2026</p>
         <p class="plaque-badge" data-i18n="badge"></p>
       </div>
+    </div>
+
+    <!-- 60-second docent audio (KO) — one quiet line under the Golden Key MiMi plaque -->
+    <div class="docent-bar" id="docentBar" role="group" aria-label="60-second docent audio">
+      <p class="docent-label"><span class="docent-ico" aria-hidden="true">🎧</span><span lang="ko">60초 도슨트</span><span class="docent-sep" aria-hidden="true">·</span><span class="docent-code" id="docentCode">KO</span></p>
+      <audio id="docentAudio" controls preload="metadata" src="media/docent-golden-key-mimi-ko.mp3" aria-label="60초 도슨트 · 골든키 미미 (한국어)"></audio>
+      <div class="docent-langs" id="docentLangs" role="group" aria-label="Docent language" hidden></div>
     </div>
 
     <nav class="hero-links" aria-label="Gallery shortcuts">
@@ -1623,6 +1679,52 @@ function closeLangMenu(refocus) {
 initGuestbook();
 initLightbox();
 renderAll();
+</script>
+
+<script id="aaog-docent-tracks">
+/* ---------- 60-second docent audio (hero) ----------
+   To add a language, put its mastered mp3 in DOCENT_TRACKS (one line), e.g.
+     en: 'media/docent-golden-key-mimi-en.mp3'
+   and its button appears on its own. With a single track the bar reads
+   "🎧 60초 도슨트 · KO" and shows no buttons. */
+const DOCENT_TRACKS = {
+  ko: 'media/docent-golden-key-mimi-ko.mp3'
+};
+(function initDocent(){
+  const bar = document.getElementById('docentBar');
+  const audio = document.getElementById('docentAudio');
+  const langs = document.getElementById('docentLangs');
+  const code = document.getElementById('docentCode');
+  if (!bar || !audio) return;
+  const keys = Object.keys(DOCENT_TRACKS).filter(k => DOCENT_TRACKS[k]);
+  if (!keys.length) { bar.hidden = true; return; }
+  let current = (typeof lang === 'string' && keys.indexOf(lang) !== -1) ? lang : keys[0];
+  function pick(k){
+    if (keys.indexOf(k) === -1) return;
+    const playing = !audio.paused;
+    current = k;
+    if (audio.getAttribute('src') !== DOCENT_TRACKS[k]) {
+      audio.setAttribute('src', DOCENT_TRACKS[k]);
+      audio.load();
+      if (playing) { const p = audio.play(); if (p && p.catch) p.catch(() => {}); }
+    }
+    if (code) code.textContent = k.toUpperCase();
+    if (langs) langs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.docent === k ? 'true' : 'false'));
+  }
+  if (langs && keys.length > 1) {
+    bar.classList.add('multi');
+    langs.hidden = false;
+    keys.forEach(k => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'docent-lang'; b.dataset.docent = k;
+      b.textContent = k.toUpperCase(); b.setAttribute('lang', k);
+      b.setAttribute('aria-label', 'Docent — ' + k.toUpperCase());
+      b.addEventListener('click', () => pick(k));
+      langs.appendChild(b);
+    });
+  }
+  pick(current);
+})();
 </script>
 </body>
 </html>
